@@ -1,1 +1,2 @@
-Sitemap: https://docs.blockstack.org/sitemap.xml
+User-agent: *
+Disallow: /
