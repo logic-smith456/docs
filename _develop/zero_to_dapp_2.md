@@ -6,7 +6,7 @@ image: /assets/img/zero-to-dapp.png
 # 2 Learn about the Blockstack platform
 {:.no_toc}
 
-**Zero-to-DApp  2 of 4**
+**Zero-to-DApp 2 of 4 for MacOS/Linux (or [Windows](zero_to_dapp_2_win.html))**
 
 In this part, you learn how the Blockstack platform lowers the barriers to
 building with blockchain technology. You'll set up all the prerequisites you
@@ -49,6 +49,9 @@ To follow the procedures in the rest of this tutorial, you need the following:
 * The Node Package Manager package manager.
 
 Follow the procedures in this section to install these components.
+
+{% include note.html content="For best results, please use the Chrome browser for this tutorial. Currently, the Blockstack Browser works best in Chrome and you can encounter problems using browsers such as Safari or Firefox. We are working on a fix for these issues." %}
+
 
 ### Confirm or get a Blockstack ID
 {:.no_toc}
@@ -150,7 +153,7 @@ components. You'll use the `npm` command to install these packaged components.
 
 In this section, you copy the code for Animal Kingdom to your workstation.
 
-1. In your browser (Chrome, Safari, etc), <a href="https://github.com/blockstack/animal-kingdom" target="\_blank">open the Animal Kingdom code repository</a>.
+1. In your browser (Chrome is recommended), <a href="https://github.com/blockstack/animal-kingdom" target="\_blank">open the Animal Kingdom code repository</a>.
 
    The AnimalKingdom code is kept in a public GitHub repository.
 
@@ -283,6 +286,9 @@ of the key packages `npm` installs for you is the Blockstack Javascript library.
    running at the `http://localhost:3000` URL in your browser.
 
 2. From the initial Animal Kingdom screen, choose an animal person and a territory.
+
+   <img src="images/initialkingdom.png" alt="">
+
 3. Press **Done** at the bottom of the page.
 
    The Animal Kingdom makes a call to the Gaia hub to store your selection.

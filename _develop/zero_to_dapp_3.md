@@ -6,7 +6,7 @@ image: /assets/img/zero-to-dapp.png
 # 3 Customize your Animal Kingdom
 {:.no_toc}
 
- **Zero to DAPP 3 of 4**
+ **Zero to DAPP 3 of 4 for MacOS/Linux (or [Windows](zero_to_dapp_3_win.html))**
 
 In this page, you examine and modify the Animal Kingdom DApp [you built in part
 2](zero_to_dapp_2.html). You'll review the underlying code and locate the
@@ -410,7 +410,7 @@ Before you begin, you need to build a site that is ready to deploy.
     your building who has one. Security would likely not have a problem with
     this request (i.e., same-origin, your building). If you needed a particular
     tool, however, and you ordered it delivered from an online hardware store
-    (i.e., cross-origin, another site), Security may request identificatin
+    (i.e., cross-origin, another site), Security may request identification
     before allowing the delivery man into the apartment building.
     <br>
     Credit: <a href="https://www.codecademy.com/articles/what-is-cors" target="\_blank">Codecademy</a>
@@ -426,13 +426,13 @@ Before you begin, you need to build a site that is ready to deploy.
 
     <img src="images/finder.png" alt="">
 
-12. Copy them into your `public` directory.
+12. Copy them into your `build` directory.
 
     To copy them with the `ls` command, enter the following in the root of the `animal-kingdom-master` project.
 
     ```bash
-    cp cors/_headers public
-    cp cors/_redirects public
+    cp cors/_headers build
+    cp cors/_redirects build
     ```
 
     The name of each file, with the underscore, is essential.
@@ -480,7 +480,7 @@ Blockstack kingdom.
 
 
 In the next part, you learn about how application mining can fund your DApp
-development efforts. And you will take a couple of minutes to add your Animal Kingdom [DApp to App.co
+development efforts. And you will take a couple of minutes to [add your Animal Kingdom DApp to App.co
 &mdash; the Universal App store](zero_to_dapp_4.html). Completing this step earns you a
 limited edition t-shirt.
 
