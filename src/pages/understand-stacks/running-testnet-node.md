@@ -41,8 +41,6 @@ With these considerations in mind, we suggest hardware based on a general-purpos
 
 It is also recommended to run the node with a publicly routable IP, that way other peers in the network will be able to connect to it.
 
--> There is no difference in hardware you need to run a node versus a miner
-
 ### Software
 
 If you use Linux, you may need to manually install [`libssl-dev`](https://wiki.openssl.org/index.php/Libssl_API) and other packages. In your command line, run the following to get all packages:
@@ -63,9 +61,33 @@ In case you just installed Rust, you will be prompted to run the following comma
 source $HOME/.cargo/env
 ```
 
-## Step 1: Installing the node
+## Installing the node from pre-built binary
 
-Next, clone this repository:
+### Step 1: Get the distributable
+
+Download and unzip the distributable which cooresponds to your environment [from the latest release](https://github.com/blockstack/stacks-blockchain/releases/latest).
+
+If you're running on Windows, [please follow our instructions from installing a node on Windows.](#running-the-testnet-node-on-windows)
+
+### Step 2: Run the binary
+
+To run the `stacks-node` binary, execute the following:
+
+```bash
+./stacks-node xenon
+```
+
+**Awesome. Your node is now connected to the testnet network.**
+
+Your node will receive new blocks when they are produced, and you can use the [Stacks Node RPC API](/understand-stacks/stacks-blockchain-api#proxied-stacks-node-rpc-api-endpoints) to send transactions, fetch information for contracts and accounts, and more.
+
+## Installing the node from source
+
+You might want to build and install from source if there are some updates in the [main branch](https://github.com/blockstack/stacks-blockchain) which aren't yet released, or if there is no pre-built binary for your environment.
+
+### Step 1: Install the node
+
+Clone this repository:
 
 ```bash
 git clone https://github.com/blockstack/stacks-blockchain.git; cd stacks-blockchain
@@ -87,7 +109,7 @@ cargo build --workspace --bin stacks-node
 
 -> This process will take a few minutes to complete
 
-## Step 2: Running the node
+### Step 2: Run the node
 
 You're all set to run a node that connects to the testnet network.
 
@@ -108,10 +130,6 @@ The first time you run this, you'll see some logs indicating that the Rust code 
 ```bash
 INFO [1588108047.585] [src/chainstate/stacks/index/marf.rs:732] First-ever block 0f9188f13cb7b2c71f2a335e3a4fc328bf5beb436012afca590b1a11466e2206
 ```
-
-**Awesome. Your node is now connected to the testnet network.**
-
-Your node will receive new blocks when they are produced, and you can use the [Stacks Node RPC API](/understand-stacks/stacks-blockchain-api#proxied-stacks-node-rpc-api-endpoints) to send transactions, fetch information for contracts and accounts, and more.
 
 ## Running the testnet node on Windows
 
@@ -171,25 +189,20 @@ INFO [1588108047.585] [src/chainstate/stacks/index/marf.rs:732] First-ever block
 
 ## Optional: Running with Docker
 
-Alternatively, you can run the testnet node with Docker.
+Alternatively, you can run the mainnet node with Docker.
 
 -> Ensure you have [Docker](https://docs.docker.com/get-docker/) installed on your machine.
-
--> The ENV VARS `RUST_BACKTRACE` and `BLOCKSTACK_DEBUG` are optional. If removed, debug logs will be disabled
 
 ```bash
 docker run -d \
   --name stacks_follower \
-  --rm \
-  -e RUST_BACKTRACE="full" \
-  -e BLOCKSTACK_DEBUG="1" \
   -p 20443:20443 \
   -p 20444:20444 \
-  blockstack/stacks-blockchain:latest \
-/bin/stacks-node xenon
+  blockstack/stacks-blockchain \
+  stacks-node xenon
 ```
 
--> The ENV VARS `RUST_BACKTRACE` and `BLOCKSTACK_DEBUG` are optional. If removed, debug logs will be disabled
+-> To enable debug logging, add the ENV VARS `RUST_BACKTRACE="full"` and `BLOCKSTACK_DEBUG="1"`.
 
 You can review the node logs with this command:
 
